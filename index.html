@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FCF9F2">
+<meta property="og:title" content="EMORE for Kids · Dignity and the Twelve Bright Words">
+<meta property="og:description" content="An interactive picture book of twelve bright foundation emotions starring Dignity, with code-drawn art and page-turn sounds.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2730%27 fill=%27%23091D58%27/%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2716%27 fill=%27%23FFD452%27/%3E%3C/svg%3E">
+<meta name="robots" content="noindex,nofollow">
+<title>EMORE for Kids · Dignity's Bright Book</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Albert+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --cream:#FCF9F2;
+  --paper:#FFFFFF;
+  --ink:#091D58;
+  --body:#2A3450;
+  --mute:#626C8A;
+  --hair:rgba(9,29,88,.12);
+  --acc:#E2A832;
+  --display:"Cormorant Garamond",Georgia,serif;
+  --sans:"Albert Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;padding:0;min-height:100%;background:var(--cream);color:var(--ink);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+button,a{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-left,0px)) 10px max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--hair);background:rgba(252,249,242,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);position:sticky;top:0;z-index:10}
+.home-link{font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-decoration:none;display:block;margin-bottom:2px}
+.book-brand{font:italic 600 20px/1.05 var(--display);color:var(--ink)}
+.top-btns{display:flex;flex-wrap:wrap;gap:7px}
+.pill{appearance:none;background:var(--paper);border:1px solid var(--hair);border-radius:999px;min-height:44px;padding:0 14px;font-size:13px;font-weight:600;color:var(--ink)}
+.pill[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.stage{max-width:1020px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left,0px)) calc(30px + env(safe-area-inset-bottom,0px))}
+
+.book-spread{background:var(--paper);border-radius:24px;border:1px solid rgba(9,29,88,.11);box-shadow:0 18px 46px rgba(9,29,88,.09),0 2px 6px rgba(9,29,88,.05);overflow:hidden;display:grid;grid-template-columns:1fr;transition:transform .28s cubic-bezier(.2,.7,.2,1),opacity .22s ease}
+.book-spread.turning{transform:scale(.985);opacity:.82}
+@media (min-width:740px){
+  .book-spread{grid-template-columns:1.08fr 1fr;min-height:510px}
+}
+
+.art-page{position:relative;aspect-ratio:4/3;background:#FFF6D6;display:flex;align-items:center;justify-content:center;overflow:hidden}
+@media (min-width:740px){
+  .art-page{aspect-ratio:auto;border-right:1px solid rgba(9,29,88,.08)}
+}
+.art-page canvas{width:100%;height:100%;display:block}
+
+.words-page{padding:24px 22px 26px;display:flex;flex-direction:column;justify-content:center}
+@media (min-width:740px){
+  .words-page{padding:36px 38px}
+}
+.pg-num{margin:0 0 6px;font:500 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.pg-title{margin:0 0 16px;font:italic 600 clamp(34px,7vw,48px)/1.02 var(--display);color:var(--ink)}
+.rhyme-box{margin:0 0 20px}
+.rhyme-line{margin:0 0 8px;font-size:clamp(18px,3.6vw,21.5px);line-height:1.45;font-weight:500;color:var(--body)}
+.read-aloud{align-self:flex-start;appearance:none;background:var(--cream);border:1px solid var(--hair);border-radius:999px;min-height:42px;padding:0 16px;font-size:13.5px;font-weight:600;color:var(--ink);display:inline-flex;align-items:center;gap:7px}
+
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.turn-btn{appearance:none;min-height:50px;padding:0 22px;border-radius:999px;border:1px solid var(--hair);background:var(--paper);font-size:15px;font-weight:700;color:var(--ink);box-shadow:0 4px 14px rgba(9,29,88,.06)}
+.turn-btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.turn-btn:disabled{opacity:.35;cursor:default}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.dot{appearance:none;width:11px;height:11px;padding:0;border-radius:50%;border:0;background:rgba(9,29,88,.18)}
+.dot.on{background:var(--acc);transform:scale(1.25)}
+
+/* Adult Framing Sheet (CLAUDE.md child safety rule) */
+.sheet{position:fixed;inset:0;z-index:30;background:rgba(9,29,88,.34);display:flex;align-items:flex-end;justify-content:center}
+@media (min-width:740px){.sheet{align-items:center}}
+.sheet-card{width:100%;max-width:540px;max-height:84svh;overflow-y:auto;background:var(--paper);border-radius:20px 20px 0 0;padding:20px 22px calc(26px + env(safe-area-inset-bottom,0px));box-shadow:0 -14px 36px rgba(9,29,88,.18)}
+@media (min-width:740px){.sheet-card{border-radius:18px}}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sheet-head strong{font:italic 600 24px/1 var(--display);color:var(--ink)}
+.adult-card{margin:12px 0;padding:14px 16px;border-radius:12px;background:var(--cream);border-left:4px solid var(--acc)}
+.adult-card blockquote{margin:0 0 8px;font:italic 600 20px/1.28 var(--display);color:var(--ink)}
+.adult-card p{margin:0;font-size:14.5px;color:var(--body)}
+.safety-note{font-size:13.5px;color:var(--mute);line-height:1.5;margin:10px 0 0}
+
+.footer{margin-top:22px;text-align:center;font-size:12.5px;color:var(--mute)}
+.footer a{color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <span class="home-link">Dignity's Bright Book</span>
+    <span class="book-brand">EMORE for Kids</span>
+  </div>
+  <div class="top-btns">
+    <button class="pill" id="btnShare" type="button">Share</button>
+    <button class="pill" id="btnGrownUps" type="button">For Grown-Ups</button>
+    <button class="pill" id="btnSound" type="button" aria-pressed="true">Page sounds on</button>
+  </div>
+</header>
+
+<main class="stage">
+  <article class="book-spread" id="spread" aria-live="polite">
+    <div class="art-page">
+      <canvas id="artCv" width="720" height="540" role="img" aria-label="Storybook illustration starring Dignity"></canvas>
+    </div>
+    <div class="words-page">
+      <p class="pg-num" id="pgNum">Cover</p>
+      <h1 class="pg-title" id="pgTitle">Dignity and the Twelve Bright Words</h1>
+      <div class="rhyme-box" id="rhymeBox"></div>
+      <button class="read-aloud" id="btnReadAloud" type="button">&#9654; Read this page aloud</button>
+    </div>
+  </article>
+
+  <nav class="nav-bar" aria-label="Book pages">
+    <button class="turn-btn" id="btnPrev" type="button">&#8592; Back</button>
+    <div class="dots" id="dotsBar"></div>
+    <button class="turn-btn primary" id="btnNext" type="button">Turn page &#8594;</button>
+  </nav>
+
+  <footer class="footer">
+    Built on the EMORE emotion cards by Marcel Brunel and Dan Newby, Dignity Inc. at <a href="https://dignity-inc.com" target="_blank" rel="noopener">dignity-inc.com</a>. Designed for reading together. Zero child data is collected or saved.
+  </footer>
+</main>
+
+<div class="sheet" id="adultSheet" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-label="For Grown-Ups Guide">
+    <div class="sheet-head">
+      <strong>For Grown-Ups</strong>
+      <button class="pill" id="btnCloseAdult" type="button">Close</button>
+    </div>
+    <p style="margin:0 0 10px;font-size:15px;color:var(--body)">This picture book introduces twelve bright foundation emotions from the EMORE deck through a friendly golden lantern hero named Dignity. Read a spread out loud together and ask where your child noticed that emotion today.</p>
+    <div class="adult-card" id="adultCardBox">
+      <p style="font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin:0 0 6px" id="adCardName">From the EMORE Card · Dignity</p>
+      <blockquote id="adStory"></blockquote>
+      <p><strong style="font:500 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-right:6px">Purpose</strong><span id="adPurpose"></span></p>
+    </div>
+    <p class="safety-note">Privacy and care note. This page stores zero information about any child, uses no tracking or external voice servers, and keeps adult EMORE card text intact for parents and teachers.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const PAGES = [{"id":"dignity","scene":"circle","sky":["#FFF6D6","#FDE29B"],"accent":"#E2A832","rhyme":["Little Dignity carries a warm golden light,","It shines in your chest from the morning till night.","You matter, you choose, and you truly belong,","With Dignity steady, every step starts out strong."]},{"id":"kindness","scene":"umbrella","sky":["#FFF0D9","#FFD199"],"accent":"#FF961A","rhyme":["When raindrops start tapping on sidewalks below,","Dignity tips the big umbrella just so.","Make room for a friend while keeping your space,","Sweet Kindness brings warmth to the rainiest place."]},{"id":"curiosity","scene":"magnifier","sky":["#EFE8FF","#D7C6FF"],"accent":"#8C4CF7","rhyme":["What glows on that leaf by the mossy green stone?","Dignity kneels with a glass of their own.","Curiosity whispers, come look and ask why,","Every small question opens more of the sky."]},{"id":"hope","scene":"seed","sky":["#E3FBF2","#B6F3DC"],"accent":"#1EBE8E","rhyme":["One tiny brown seed in the cool morning ground,","Dignity waters the earth all around.","Tomorrow holds green shoots we cannot yet see,","Bright Hope sees the garden that soon gets to be."]},{"id":"courage","scene":"stones","sky":["#E0F8F0","#ADEAD7"],"accent":"#16A97D","rhyme":["The brook rushes quick by the gray stepping stone,","Dignity feels a small flutter well known.","Knees may still wobble and hearts beat out loud,","Brave Courage steps across and stands tall and proud."]},{"id":"gratitude","scene":"leaves","sky":["#E3F6FE","#B7E7FC"],"accent":"#1BA8DA","rhyme":["Gold leaves tumble down on a crisp autumn breeze,","Warm apples and shade are free gifts from the trees.","Dignity pauses to catch one and smile,","Glad Gratitude notices gifts every mile."]},{"id":"empathy","scene":"bird","sky":["#FFF2DE","#FFD8A8"],"accent":"#F48C06","rhyme":["A small bluebird droops with a wing tucked in tight,","Dignity sits very close and sits quiet.","When your heart feels heavy, my heart feels it too,","Warm Empathy listens right next to you."]},{"id":"honesty","scene":"pond","sky":["#F2ECFF","#DDD0FF"],"accent":"#7A3EE6","rhyme":["The still mountain pond shows the clouds clear and true,","Dignity speaks plain in all that they do.","No tangled-up stories and nothing to hide,","Clean Honesty keeps us all steady inside."]},{"id":"optimism","scene":"boat","sky":["#E4FBF3","#B9F2DF"],"accent":"#1DC292","rhyme":["A gray cloud drifts past as the bright sun peeks through,","Dignity folds a crisp sailboat of blue.","Though puddles and bumps show up along any street,","Glad Optimism looks for good things we will meet."]},{"id":"confidence","scene":"blocks","sky":["#E2FAEF","#B2EED6"],"accent":"#139E73","rhyme":["Red block upon blue block, stacked steady and tall,","Dignity practiced and learned after each fall.","I built up my skill and I know I can try,","Clear Confidence lifts the top star block up high."]},{"id":"humility","scene":"trees","sky":["#E4F6FD","#BAE8FA"],"accent":"#189CCA","rhyme":["Beside giant redwoods that reach for the sun,","Dignity sees there is much left undone.","Just who I am now, nothing less, nothing more,","Calm Humility keeps both feet firm on the floor."]},{"id":"acceptance","scene":"waves","sky":["#E6F7FE","#BFEBFB"],"accent":"#1DA6D8","rhyme":["A soft ocean wave smooths the sandcastle wall,","Dignity breathes out and stands calm through it all.","We stop fighting waves that have rolled up the shore,","Wise Acceptance meets what is here at our door."]}];
+
+  // Total spreads: 0 = Cover, 1..12 = 12 Emotions, 13 = Closing Page
+  const TOTAL = PAGES.length + 2;
+  let cur = 0, soundOn = true, CARDS = {}, ac = null;
+
+  /* Realistic Web Audio Paper Page-Turn Rustle + Gentle Marimba Note */
+  function playPageTurn(dir){
+    if (!soundOn) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!ac) ac = new AC();
+    if (ac.state === 'suspended') ac.resume();
+    const t = ac.currentTime;
+
+    // Crisp paper leaf whoosh using band-passed noise envelope
+    const dur = 0.24;
+    const len = Math.floor(ac.sampleRate * dur);
+    const buf = ac.createBuffer(1, len, ac.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      const u = i / len;
+      const env = Math.sin(u * Math.PI) * Math.pow(1 - u * 0.5, 1.4);
+      data[i] = (Math.random() * 2 - 1) * env * 0.28;
+    }
+    const noise = ac.createBufferSource();
+    noise.buffer = buf;
+    const bp = ac.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.setValueAtTime(dir >= 0 ? 1100 : 1650, t);
+    bp.frequency.exponentialRampToValueAtTime(dir >= 0 ? 2200 : 950, t + dur);
+    bp.Q.value = 1.4;
+    const ng = ac.createGain();
+    ng.gain.value = 0.7;
+    noise.connect(bp); bp.connect(ng); ng.connect(ac.destination);
+    noise.start(t);
+
+    // Warm wooden music-box / marimba chime
+    const notes = [392.00, 440.00, 493.88, 587.33, 659.25, 783.99];
+    const f = notes[cur % notes.length];
+    const osc = ac.createOscillator(), og = ac.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(f, t + 0.06);
+    og.gain.setValueAtTime(0.0001, t + 0.06);
+    og.gain.exponentialRampToValueAtTime(0.11, t + 0.08);
+    og.gain.exponentialRampToValueAtTime(0.0001, t + 0.85);
+    osc.connect(og); og.connect(ac.destination);
+    osc.start(t + 0.06); osc.stop(t + 0.9);
+  }
+
+  /* Bright Code-Made Storybook Illustrator starring Hero Dignity */
+  const cv = $('#artCv'), cx = cv.getContext('2d');
+  function drawDignityHero(x, y, scale, wavePhase, smile){
+    cx.save();
+    cx.translate(x, y);
+    cx.scale(scale, scale);
+
+    // Warm golden lantern aura
+    const glow = cx.createRadialGradient(0, -10, 8, 0, -10, 92);
+    glow.addColorStop(0, 'rgba(255,226,118,0.55)');
+    glow.addColorStop(1, 'rgba(255,226,118,0)');
+    cx.fillStyle = glow;
+    cx.beginPath(); cx.arc(0, -10, 92, 0, Math.PI * 2); cx.fill();
+
+    // Navy cape/coat body
+    cx.fillStyle = '#091D58';
+    cx.beginPath();
+    cx.moveTo(-34, 48);
+    cx.quadraticCurveTo(-38, -6, 0, -10);
+    cx.quadraticCurveTo(38, -6, 34, 48);
+    cx.closePath();
+    cx.fill();
+
+    // Glowing heart lantern star on chest
+    cx.fillStyle = '#FFD452';
+    cx.beginPath(); cx.arc(0, 18, 11 + Math.sin(wavePhase) * 1.5, 0, Math.PI * 2); cx.fill();
+
+    // Friendly golden round head
+    cx.fillStyle = '#FFE082';
+    cx.beginPath(); cx.arc(0, -34, 30, 0, Math.PI * 2); cx.fill();
+    cx.strokeStyle = '#091D58';
+    cx.lineWidth = 3.2;
+    cx.stroke();
+
+    // Little three-point Dignity crown
+    cx.fillStyle = '#FFB703';
+    cx.beginPath();
+    cx.moveTo(-16, -60); cx.lineTo(-12, -76); cx.lineTo(-3, -65);
+    cx.lineTo(0, -80); cx.lineTo(4, -65); cx.lineTo(13, -76); cx.lineTo(16, -60);
+    cx.closePath();
+    cx.fill(); cx.stroke();
+
+    // Expressive eyes & rosy cheeks
+    cx.fillStyle = '#FF9E7D';
+    cx.beginPath(); cx.arc(-15, -29, 5, 0, Math.PI * 2); cx.arc(15, -29, 5, 0, Math.PI * 2); cx.fill();
+    cx.fillStyle = '#091D58';
+    cx.beginPath(); cx.arc(-10, -36, 3.6, 0, Math.PI * 2); cx.arc(10, -36, 3.6, 0, Math.PI * 2); cx.fill();
+
+    // Warm smile
+    cx.beginPath();
+    cx.arc(0, -30, 9, 0.2, Math.PI - 0.2);
+    cx.lineWidth = 3;
+    cx.lineCap = 'round';
+    cx.stroke();
+
+    // Legs
+    cx.lineWidth = 5;
+    cx.beginPath(); cx.moveTo(-12, 48); cx.lineTo(-14, 70); cx.moveTo(12, 48); cx.lineTo(14, 70); cx.stroke();
+
+    cx.restore();
+  }
+
+  function paintScene(now){
+    const W = cv.width, H = cv.height, t = now * 0.002;
+    const p = (cur >= 1 && cur <= 12) ? PAGES[cur - 1] : PAGES[0];
+    const sky = cx.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, p.sky[0]);
+    sky.addColorStop(1, p.sky[1]);
+    cx.fillStyle = sky;
+    cx.fillRect(0, 0, W, H);
+
+    // Rolling storybook hills
+    cx.fillStyle = 'rgba(255,255,255,0.45)';
+    cx.beginPath(); cx.arc(140 + Math.sin(t * 0.4) * 14, 110, 42, 0, Math.PI * 2); cx.arc(180 + Math.sin(t * 0.4) * 14, 112, 30, 0, Math.PI * 2); cx.fill();
+
+    cx.fillStyle = '#8CD790';
+    cx.beginPath();
+    cx.moveTo(0, H * 0.74);
+    cx.quadraticCurveTo(W * 0.5, H * 0.66, W, H * 0.75);
+    cx.lineTo(W, H); cx.lineTo(0, H); cx.closePath();
+    cx.fill();
+
+    const scene = cur === 0 ? 'cover' : cur === 13 ? 'closing' : p.scene;
+
+    if (scene === 'cover' || scene === 'circle' || scene === 'closing') {
+      // Radiant golden sunbeams & twelve colored stars orbiting Dignity
+      const cols = ['#37C6F2','#FFA206','#36E1B4','#9E5DF9'];
+      for (let i = 0; i < 12; i++) {
+        const a = t * 0.45 + (i / 12) * Math.PI * 2;
+        const sx = W * 0.5 + Math.cos(a) * 185, sy = H * 0.46 + Math.sin(a) * 125;
+        cx.fillStyle = cols[i % 4];
+        cx.beginPath(); cx.arc(sx, sy, 10 + (i % 3) * 2, 0, Math.PI * 2); cx.fill();
+      }
+      drawDignityHero(W * 0.5, H * 0.58, 1.25, t * 2, true);
+    } else if (scene === 'umbrella') {
+      // Raindrops & shared bright orange umbrella
+      drawDignityHero(W * 0.42, H * 0.61, 1.05, t * 2, true);
+      // Little hedgehog/friend beside Dignity
+      cx.fillStyle = '#5C6BC0';
+      cx.beginPath(); cx.arc(W * 0.59, H * 0.68, 24, 0, Math.PI * 2); cx.fill();
+      cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(W * 0.58, H * 0.66, 4, 0, Math.PI * 2); cx.fill();
+      // Big umbrella
+      cx.fillStyle = '#FF961A';
+      cx.beginPath(); cx.arc(W * 0.5, H * 0.44, 118, Math.PI, 0); cx.closePath(); cx.fill();
+      cx.strokeStyle = '#091D58'; cx.lineWidth = 4; cx.stroke();
+      cx.beginPath(); cx.moveTo(W * 0.5, H * 0.44); cx.lineTo(W * 0.5, H * 0.66); cx.stroke();
+      cx.strokeStyle = '#37C6F2'; cx.lineWidth = 2.5;
+      for (let i = 0; i < 18; i++) {
+        const rx = ((i * 53) % W), ry = ((i * 89 + now * 0.18) % (H * 0.7));
+        if (Math.abs(rx - W * 0.5) < 112 && ry > H * 0.32) continue;
+        cx.beginPath(); cx.moveTo(rx, ry); cx.lineTo(rx - 4, ry + 14); cx.stroke();
+      }
+    } else if (scene === 'magnifier') {
+      drawDignityHero(W * 0.36, H * 0.60, 1.1, t * 2, true);
+      // Giant leaf + glowing star-beetle + magnifying glass
+      cx.fillStyle = '#2BB673';
+      cx.beginPath(); cx.ellipse(W * 0.64, H * 0.64, 65, 32, -0.3, 0, Math.PI * 2); cx.fill();
+      cx.fillStyle = '#FFD452';
+      cx.beginPath(); cx.arc(W * 0.64, H * 0.62, 14 + Math.sin(t * 3) * 3, 0, Math.PI * 2); cx.fill();
+      cx.strokeStyle = '#091D58'; cx.lineWidth = 6;
+      cx.beginPath(); cx.arc(W * 0.57, H * 0.56, 48, 0, Math.PI * 2); cx.stroke();
+      cx.beginPath(); cx.moveTo(W * 0.51, H * 0.61); cx.lineTo(W * 0.43, H * 0.67); cx.stroke();
+    } else if (scene === 'seed') {
+      // Rising sun + sprouting green shoot
+      cx.fillStyle = '#FFD166';
+      cx.beginPath(); cx.arc(W * 0.76, H * 0.26, 52, 0, Math.PI * 2); cx.fill();
+      drawDignityHero(W * 0.36, H * 0.59, 1.08, t * 2, true);
+      const grow = 36 + Math.sin(t) * 6;
+      cx.strokeStyle = '#0F8A5F'; cx.lineWidth = 6; cx.lineCap = 'round';
+      cx.beginPath(); cx.moveTo(W * 0.58, H * 0.74); cx.quadraticCurveTo(W * 0.58, H * 0.74 - grow, W * 0.61, H * 0.70 - grow); cx.stroke();
+      cx.fillStyle = '#36E1B4';
+      cx.beginPath(); cx.ellipse(W * 0.63, H * 0.70 - grow, 20, 11, -0.4, 0, Math.PI * 2); cx.fill();
+      cx.beginPath(); cx.ellipse(W * 0.55, H * 0.71 - grow * 0.7, 18, 10, 0.4, 0, Math.PI * 2); cx.fill();
+    } else if (scene === 'stones') {
+      // Blue stream across grass + stepping stones
+      cx.fillStyle = '#37C6F2';
+      cx.fillRect(0, H * 0.74, W, H * 0.16);
+      [0.24, 0.42, 0.60, 0.78].forEach(u => {
+        cx.fillStyle = '#CFD8E8';
+        cx.beginPath(); cx.ellipse(W * u, H * 0.81, 38, 16, 0, 0, Math.PI * 2); cx.fill();
+        cx.strokeStyle = '#091D58'; cx.lineWidth = 3; cx.stroke();
+      });
+      drawDignityHero(W * 0.42, H * 0.58, 1.08, t * 2.5, true);
+    } else if (scene === 'leaves') {
+      // Warm autumn tree & floating golden leaves
+      cx.fillStyle = '#7F4F24'; cx.fillRect(W * 0.72, H * 0.42, 34, H * 0.34);
+      cx.fillStyle = '#FFA206'; cx.beginPath(); cx.arc(W * 0.74, H * 0.34, 96, 0, Math.PI * 2); cx.fill();
+      drawDignityHero(W * 0.38, H * 0.59, 1.08, t * 2, true);
+      ['#FFA206','#FF6B35','#FFD166'].forEach((col, i) => {
+        const lx = W * (0.25 + i * 0.18) + Math.sin(t + i) * 18;
+        const ly = H * (0.3 + ((t * 0.15 + i * 0.3) % 0.42));
+        cx.fillStyle = col;
+        cx.beginPath(); cx.ellipse(lx, ly, 14, 8, t + i, 0, Math.PI * 2); cx.fill();
+      });
+    } else if (scene === 'bird') {
+      drawDignityHero(W * 0.43, H * 0.61, 1.08, t * 1.4, true);
+      // Small bluebird sitting on log right beside Dignity
+      cx.fillStyle = '#8D5B4C';
+      cx.beginPath(); cx.roundRect(W * 0.54, H * 0.69, 120, 26, 12); cx.fill();
+      cx.fillStyle = '#37C6F2';
+      cx.beginPath(); cx.arc(W * 0.60, H * 0.64, 20, 0, Math.PI * 2); cx.fill();
+      cx.fillStyle = '#FFA206';
+      cx.beginPath(); cx.moveTo(W * 0.57, H * 0.64); cx.lineTo(W * 0.53, H * 0.66); cx.lineTo(W * 0.57, H * 0.68); cx.fill();
+    } else if (scene === 'pond') {
+      // Crystal mirror pond reflecting sun & Dignity
+      cx.fillStyle = '#8EE3F8';
+      cx.beginPath(); cx.ellipse(W * 0.56, H * 0.80, 190, 44, 0, 0, Math.PI * 2); cx.fill();
+      cx.strokeStyle = '#FFFFFF'; cx.lineWidth = 3; cx.stroke();
+      drawDignityHero(W * 0.34, H * 0.58, 1.08, t * 1.6, true);
+      cx.fillStyle = 'rgba(255,255,255,0.75)';
+      cx.beginPath(); cx.arc(W * 0.60, H * 0.80, 22 + Math.sin(t * 2) * 3, 0, Math.PI * 2); cx.fill();
+    } else if (scene === 'boat') {
+      // Sun peeking behind cloud + paper sailboat on blue stream
+      cx.fillStyle = '#FFD166'; cx.beginPath(); cx.arc(W * 0.68, H * 0.25, 48, 0, Math.PI * 2); cx.fill();
+      cx.fillStyle = '#E2E8F0'; cx.beginPath(); cx.arc(W * 0.61, H * 0.28, 36, 0, Math.PI * 2); cx.arc(W * 0.66, H * 0.29, 28, 0, Math.PI * 2); cx.fill();
+      cx.fillStyle = '#37C6F2'; cx.fillRect(0, H * 0.76, W, H * 0.24);
+      drawDignityHero(W * 0.28, H * 0.57, 1.04, t * 2, true);
+      const bx = W * 0.58 + Math.sin(t * 1.5) * 22, by = H * 0.77;
+      cx.fillStyle = '#FFFFFF';
+      cx.beginPath(); cx.moveTo(bx - 42, by); cx.lineTo(bx + 42, by); cx.lineTo(bx + 26, by + 22); cx.lineTo(bx - 26, by + 22); cx.closePath(); cx.fill();
+      cx.beginPath(); cx.moveTo(bx, by - 54); cx.lineTo(bx + 32, by - 4); cx.lineTo(bx - 28, by - 4); cx.closePath(); cx.fill();
+    } else if (scene === 'blocks') {
+      drawDignityHero(W * 0.36, H * 0.59, 1.08, t * 2, true);
+      const bCols = ['#37C6F2','#FFA206','#9E5DF9','#36E1B4'];
+      bCols.forEach((c, i) => {
+        cx.fillStyle = c;
+        cx.fillRect(W * 0.56, H * 0.68 - i * 44, 52, 42);
+        cx.strokeStyle = '#091D58'; cx.lineWidth = 3;
+        cx.strokeRect(W * 0.56, H * 0.68 - i * 44, 52, 42);
+      });
+    } else if (scene === 'trees') {
+      // Towering redwoods reaching off the top of the frame
+      [[0.22, 74], [0.72, 92], [0.88, 64]].forEach(([u, w]) => {
+        cx.fillStyle = '#8D4A2B'; cx.fillRect(W * u - w / 2, 0, w, H * 0.76);
+        cx.fillStyle = '#2D8A56'; cx.beginPath(); cx.arc(W * u, 28, w * 1.3, 0, Math.PI * 2); cx.fill();
+      });
+      drawDignityHero(W * 0.48, H * 0.62, 0.94, t * 1.5, true);
+    } else if (scene === 'waves') {
+      // Sandy beach + gentle turquoise ocean wave + smooth sandcastle
+      cx.fillStyle = '#F7DF9C'; cx.fillRect(0, H * 0.68, W, H * 0.32);
+      const wy = H * 0.74 + Math.sin(t * 1.4) * 10;
+      cx.fillStyle = '#37C6F2';
+      cx.beginPath(); cx.moveTo(0, wy); cx.quadraticCurveTo(W * 0.5, wy - 20, W, wy); cx.lineTo(W, H); cx.lineTo(0, H); cx.closePath(); cx.fill();
+      cx.fillStyle = '#E2BC6B';
+      cx.beginPath(); cx.roundRect(W * 0.58, H * 0.64, 66, 44, 14); cx.fill();
+      drawDignityHero(W * 0.36, H * 0.56, 1.06, t * 1.4, true);
+    }
+
+    requestAnimationFrame(paintScene);
+  }
+
+  function speakCurrentPage(){
+    if (!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    const lines = [...document.querySelectorAll('.rhyme-line')].map(el => el.textContent).join(' ');
+    const text = $('#pgTitle').textContent + '. ' + lines;
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = 0.92;
+    u.pitch = 1.04;
+    speechSynthesis.speak(u);
+  }
+
+  function renderPage(animateDir){
+    if (window.speechSynthesis) speechSynthesis.cancel();
+    if (animateDir !== 0) {
+      playPageTurn(animateDir);
+      const sp = $('#spread');
+      sp.classList.add('turning');
+      setTimeout(() => sp.classList.remove('turning'), 210);
+    }
+
+    const box = $('#rhymeBox');
+    box.textContent = '';
+
+    if (cur === 0) {
+      document.documentElement.style.setProperty('--acc', '#E2A832');
+      $('#pgNum').textContent = 'A Picture Book Made in Code';
+      $('#pgTitle').textContent = 'Dignity and the Twelve Bright Words';
+      [
+        'Meet Dignity, carrying a lantern of gold,',
+        'With twelve friendly feelings for young hearts to hold.',
+        'Turn each bright page and read out loud together,',
+        'Every emotion brings useful new weather.'
+      ].forEach(l => { const p = document.createElement('p'); p.className = 'rhyme-line'; p.textContent = l; box.appendChild(p); });
+      updateAdultCard('dignity');
+    } else if (cur === TOTAL - 1) {
+      document.documentElement.style.setProperty('--acc', '#E2A832');
+      $('#pgNum').textContent = 'The End · Back Home';
+      $('#pgTitle').textContent = 'Carry Dignity With You';
+      [
+        'Twelve bright emotions have all said hello,',
+        'They travel beside you wherever you go.',
+        'When big moments come, pause and name what is true,',
+        'Warm Dignity stays right inside of you.'
+      ].forEach(l => { const p = document.createElement('p'); p.className = 'rhyme-line'; p.textContent = l; box.appendChild(p); });
+      updateAdultCard('dignity');
+    } else {
+      const p = PAGES[cur - 1];
+      const card = CARDS[p.id];
+      document.documentElement.style.setProperty('--acc', p.accent);
+      $('#pgNum').textContent = 'Page ' + cur + ' of 12';
+      $('#pgTitle').textContent = card ? card.display.emotion : p.id;
+      p.rhyme.forEach(l => { const el = document.createElement('p'); el.className = 'rhyme-line'; el.textContent = l; box.appendChild(el); });
+      updateAdultCard(p.id);
+    }
+
+    $('#btnPrev').disabled = cur === 0;
+    $('#btnNext').textContent = cur === TOTAL - 1 ? 'Read again ↺' : 'Turn page →';
+
+    document.querySelectorAll('.dot').forEach((d, idx) => d.classList.toggle('on', idx === cur));
+  }
+
+  function updateAdultCard(cardId){
+    const c = CARDS[cardId] || CARDS.dignity;
+    if (!c) return;
+    $('#adCardName').textContent = 'From the EMORE Card · ' + c.display.emotion + ' · ' + c.display.domain;
+    $('#adStory').textContent = c.display.story;
+    $('#adPurpose').textContent = c.display.purpose;
+  }
+
+  async function init(){
+    const emore = await fetch('./emore.json').then(r => r.json());
+    emore.cards.forEach(c => { CARDS[c.id] = c; });
+
+    const dots = $('#dotsBar');
+    for (let i = 0; i < TOTAL; i++) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'dot';
+      b.setAttribute('aria-label', i === 0 ? 'Cover' : i === TOTAL - 1 ? 'Closing page' : 'Page ' + i);
+      b.addEventListener('click', () => { const dir = i >= cur ? 1 : -1; cur = i; renderPage(dir); });
+      dots.appendChild(b);
+    }
+
+    $('#btnPrev').addEventListener('click', () => { if (cur > 0) { cur--; renderPage(-1); } });
+    $('#btnNext').addEventListener('click', () => {
+      if (cur < TOTAL - 1) { cur++; renderPage(1); }
+      else { cur = 0; renderPage(-1); }
+    });
+    $('#btnReadAloud').addEventListener('click', speakCurrentPage);
+
+    $('#btnSound').addEventListener('click', () => {
+      soundOn = !soundOn;
+      $('#btnSound').setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+      $('#btnSound').textContent = soundOn ? 'Page sounds on' : 'Page sounds off';
+      if (soundOn) playPageTurn(1);
+    });
+
+    
+    $('#btnShare').addEventListener('click', async () => {
+      const shareData = {
+        title: "EMORE for Kids · Dignity and the Twelve Bright Words",
+        text: "Read Dignity and the Twelve Bright Words together.",
+        url: window.location.href
+      };
+      if (navigator.share && /^https?:/i.test(window.location.protocol)) {
+        try { await navigator.share(shareData); return; } catch (err) { if (err && err.name === 'AbortError') return; }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          $('#btnShare').textContent = 'Link copied';
+          setTimeout(() => { $('#btnShare').textContent = 'Share'; }, 1800);
+        } catch (_) {}
+      }
+    });
+
+    $('#btnGrownUps').addEventListener('click', () => { $('#adultSheet').hidden = false; });
+    $('#btnCloseAdult').addEventListener('click', () => { $('#adultSheet').hidden = true; });
+    $('#adultSheet').addEventListener('click', (e) => { if (e.target === $('#adultSheet')) $('#adultSheet').hidden = true; });
+
+    // Swipe support for tablet & phone
+    let sx = null;
+    $('#spread').addEventListener('pointerdown', e => { sx = e.clientX; });
+    $('#spread').addEventListener('pointerup', e => {
+      if (sx === null) return;
+      const dx = e.clientX - sx;
+      sx = null;
+      if (dx < -45 && cur < TOTAL - 1) { cur++; renderPage(1); }
+      else if (dx > 45 && cur > 0) { cur--; renderPage(-1); }
+    });
+    window.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' && cur < TOTAL - 1) { cur++; renderPage(1); }
+      else if (e.key === 'ArrowLeft' && cur > 0) { cur--; renderPage(-1); }
+      else if (e.key === 'Escape') $('#adultSheet').hidden = true;
+    });
+
+    renderPage(0);
+    requestAnimationFrame(paintScene);
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

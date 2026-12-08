@@ -1,0 +1,352 @@
+{
+  "cards": [
+    {
+      "id": "confidence",
+      "sourceRow": 11,
+      "domain": "Decision-making and action-taking",
+      "related": [
+        "Trust",
+        "arrogance"
+      ],
+      "original": {
+        "domain": "Decision-making and Action-taking",
+        "emotion": "Confidence",
+        "story": "\"I believe I can do it or that it will happen.\"",
+        "impulse": "To act as if.",
+        "purpose": "Allows us to prioritize our energy.",
+        "relatedEmotions": "Trust, arrogance",
+        "dialUp": "1. Reflect honestly on your skills and accomplishments, 2. Ask others why they have confidence in you.",
+        "dialBack": "1. Ask yourself whether your skills deserve all the credit for your successes, 2. Connect with humility to check whether your confidence level is appropriate. "
+      },
+      "display": {
+        "domain": "Decision-making and Action-taking",
+        "emotion": "Confidence",
+        "story": "\"I believe I can do it or that it will happen.\"",
+        "impulse": "To act as if.",
+        "purpose": "Allows us to prioritize our energy.",
+        "relatedEmotions": "Trust, arrogance",
+        "dialUp": "1. Reflect honestly on your skills and accomplishments, 2. Ask others why they have confidence in you.",
+        "dialBack": "1. Ask yourself whether your skills deserve all the credit for your successes, 2. Connect with humility to check whether your confidence level is appropriate."
+      }
+    },
+    {
+      "id": "courage",
+      "sourceRow": 12,
+      "domain": "Decision-making and action-taking",
+      "related": [
+        "Boldness",
+        "confidence"
+      ],
+      "original": {
+        "domain": "Decision-making and Action-taking",
+        "emotion": "Courage",
+        "story": "\"I can do it even though I'm afraid.\"",
+        "impulse": "To be willing to act in the presence of fear.",
+        "purpose": "Gives us the possibility to act even when fearful.",
+        "relatedEmotions": "Boldness, confidence",
+        "dialUp": "1. Visualize the outcome you are striving for and how you will feel when it is achieved, 2. Leverage emotions such as enthusiasm and perseverance.",
+        "dialBack": "1. Consider times when being overly courageous led you to be reckless, 2. Question whether the actions needed must be done by you."
+      },
+      "display": {
+        "domain": "Decision-making and Action-taking",
+        "emotion": "Courage",
+        "story": "\"I can do it even though I'm afraid.\"",
+        "impulse": "To be willing to act in the presence of fear.",
+        "purpose": "Gives us the possibility to act even when fearful.",
+        "relatedEmotions": "Boldness, confidence",
+        "dialUp": "1. Visualize the outcome you are striving for and how you will feel when it is achieved, 2. Leverage emotions such as enthusiasm and perseverance.",
+        "dialBack": "1. Consider times when being overly courageous led you to be reckless, 2. Question whether the actions needed must be done by you."
+      }
+    },
+    {
+      "id": "hope",
+      "sourceRow": 16,
+      "domain": "Decision-making and action-taking",
+      "related": [
+        "Optimism",
+        "naivete"
+      ],
+      "original": {
+        "domain": "Decision-making and Action-taking",
+        "emotion": "Hope ",
+        "story": "\"I believe the future will be better than the past.\"",
+        "impulse": "To anticipate better times.",
+        "purpose": "Allows us to envision a better future.",
+        "relatedEmotions": "Optimism, naivete",
+        "dialUp": "1. Visualize a positive outcome, 2. Accept that your current efforts could be fruitful.",
+        "dialBack": "1. Set realistic goals, 2. Focus on the present."
+      },
+      "display": {
+        "domain": "Decision-making and Action-taking",
+        "emotion": "Hope",
+        "story": "\"I believe the future will be better than the past.\"",
+        "impulse": "To anticipate better times.",
+        "purpose": "Allows us to envision a better future.",
+        "relatedEmotions": "Optimism, naivete",
+        "dialUp": "1. Visualize a positive outcome, 2. Accept that your current efforts could be fruitful.",
+        "dialBack": "1. Set realistic goals, 2. Focus on the present."
+      }
+    },
+    {
+      "id": "optimism",
+      "sourceRow": 19,
+      "domain": "Decision-making and action-taking",
+      "related": [
+        "Hope",
+        "naïveté"
+      ],
+      "original": {
+        "domain": "Decision-making and Action-taking",
+        "emotion": "Optimism",
+        "story": "\"I know good things and bad things happen to people, but mostly good things happen to me.\"",
+        "impulse": "To act freely with the expectation of a positive outcome.",
+        "purpose": "Allows us to stay resilient. ",
+        "relatedEmotions": "Hope, naïveté",
+        "dialUp": "1. Look for the silver lining, 2. Visualize success and engage with other optimists. ",
+        "dialBack": "1. Identify the possible risks and pitfalls of your actions, 2. Acknowledge when past optimism hasn't led to success. "
+      },
+      "display": {
+        "domain": "Decision-making and Action-taking",
+        "emotion": "Optimism",
+        "story": "\"I know good things and bad things happen to people, but mostly good things happen to me.\"",
+        "impulse": "To act freely with the expectation of a positive outcome.",
+        "purpose": "Allows us to stay resilient.",
+        "relatedEmotions": "Hope, naïveté",
+        "dialUp": "1. Look for the silver lining, 2. Visualize success and engage with other optimists.",
+        "dialBack": "1. Identify the possible risks and pitfalls of your actions, 2. Acknowledge when past optimism hasn't led to success."
+      }
+    },
+    {
+      "id": "curiosity",
+      "sourceRow": 29,
+      "domain": "Values or standards",
+      "related": [
+        "Wonder",
+        "skepticism"
+      ],
+      "original": {
+        "domain": "Related to our values or standards",
+        "emotion": "Curiosity",
+        "story": "\"This is interesting.\"",
+        "impulse": "To look for more information or seek answers.",
+        "purpose": "Keeps us engaged and learning.",
+        "relatedEmotions": "Wonder, skepticism",
+        "dialUp": "1. Imagine what you might learn from the situation, 2. Begin asking open-ended questions.",
+        "dialBack": "1. Accept that you will never have all the information you'd like to have, 2. Decide what level of information will satisfy you."
+      },
+      "display": {
+        "domain": "Related to our values or standards",
+        "emotion": "Curiosity",
+        "story": "\"This is interesting.\"",
+        "impulse": "To look for more information or seek answers.",
+        "purpose": "Keeps us engaged and learning.",
+        "relatedEmotions": "Wonder, skepticism",
+        "dialUp": "1. Imagine what you might learn from the situation, 2. Begin asking open-ended questions.",
+        "dialBack": "1. Accept that you will never have all the information you'd like to have, 2. Decide what level of information will satisfy you."
+      }
+    },
+    {
+      "id": "honesty",
+      "sourceRow": 34,
+      "domain": "Values or standards",
+      "related": [
+        "Sincerity",
+        "honor"
+      ],
+      "original": {
+        "domain": "Related to our values or standards",
+        "emotion": "Honesty",
+        "story": "\"It is the truth as I understand it\"",
+        "impulse": "To be transparent.",
+        "purpose": "Generates personal integrity.",
+        "relatedEmotions": "Sincerity, honor",
+        "dialUp": "1. Choose an environment where you are not judged, 2. Acknowledge and accept what is true about you or the situation. ",
+        "dialBack": "1. Considering that 100% honesty isn't always helpful or necessary 2. Be more deliberate in your tone and demeanor. "
+      },
+      "display": {
+        "domain": "Related to our values or standards",
+        "emotion": "Honesty",
+        "story": "\"It is the truth as I understand it.\"",
+        "impulse": "To be transparent.",
+        "purpose": "Generates personal integrity.",
+        "relatedEmotions": "Sincerity, honor",
+        "dialUp": "1. Choose an environment where you are not judged, 2. Acknowledge and accept what is true about you or the situation.",
+        "dialBack": "1. Considering that 100% honesty isn't always helpful or necessary, 2. Be more deliberate in your tone and demeanor."
+      }
+    },
+    {
+      "id": "empathy",
+      "sourceRow": 47,
+      "domain": "Relationship with others",
+      "related": [
+        "Compassion",
+        "pity"
+      ],
+      "original": {
+        "domain": "Relationship with others",
+        "emotion": "Empathy",
+        "story": "\"I feel what you feel.\"",
+        "impulse": "To share emotional experiences with others.",
+        "purpose": "Allows us to connect with others emotions.",
+        "relatedEmotions": "Compassion, pity",
+        "dialUp": "1. Ask yourself what the other person's pain is, 2. Allow yourself to feel what the other person is feeling.",
+        "dialBack": "1. Differentiate between helping and enabling, 2. Remember that problem is the problem, not the person.  "
+      },
+      "display": {
+        "domain": "Relationship with others",
+        "emotion": "Empathy",
+        "story": "\"I feel what you feel.\"",
+        "impulse": "To share emotional experiences with others.",
+        "purpose": "Allows us to connect with others' emotions.",
+        "relatedEmotions": "Compassion, pity",
+        "dialUp": "1. Ask yourself what the other person's pain is, 2. Allow yourself to feel what the other person is feeling.",
+        "dialBack": "1. Differentiate between helping and enabling, 2. Remember that the problem is the problem, not the person."
+      }
+    },
+    {
+      "id": "kindness",
+      "sourceRow": 49,
+      "domain": "Relationship with others",
+      "related": [
+        "Affection",
+        "empathy"
+      ],
+      "original": {
+        "domain": "Relationship with others",
+        "emotion": "Kindness",
+        "story": "\"I choose to treat this person as I would a relative.\"",
+        "impulse": "To welcome, support, and include others.",
+        "purpose": "Allows us to include others with boundaries.",
+        "relatedEmotions": "Affection, empathy",
+        "dialUp": "1. Express your appreciation and care for others, 2. Act in ways that includes others. ",
+        "dialBack": "1. Set boundaries regarding what you are willing to do for others, 2. Commit time to your self-care. "
+      },
+      "display": {
+        "domain": "Relationship with others",
+        "emotion": "Kindness",
+        "story": "\"I choose to treat this person as I would a relative.\"",
+        "impulse": "To welcome, support, and include others.",
+        "purpose": "Allows us to include others with boundaries.",
+        "relatedEmotions": "Affection, empathy",
+        "dialUp": "1. Express your appreciation and care for others, 2. Act in ways that include others.",
+        "dialBack": "1. Set boundaries regarding what you are willing to do for others, 2. Commit time to your self-care."
+      }
+    },
+    {
+      "id": "acceptance",
+      "sourceRow": 56,
+      "domain": "Enhancing or enabling my life",
+      "related": [
+        "Resignation",
+        "tolerance"
+      ],
+      "original": {
+        "domain": "Tied to enhancing or enabling my life",
+        "emotion": "Acceptance",
+        "story": "“It is so even though I may not agree, endorse, or like it.”",
+        "impulse": "To be at peace with what is.",
+        "purpose": "Helps us stop resisting and align with reality.",
+        "relatedEmotions": "Resignation, tolerance",
+        "dialUp": "1. Acknowledge 'what is' whether you like it or not, 2. Notice where your expectations that are out of alignment with reality.",
+        "dialBack": "1. Notice when you feel acceptance is not acceptable, 2. Consider whether tolerance or dignity would be more helpful."
+      },
+      "display": {
+        "domain": "Tied to enhancing or enabling my life",
+        "emotion": "Acceptance",
+        "story": "“It is so even though I may not agree, endorse, or like it.”",
+        "impulse": "To be at peace with what is.",
+        "purpose": "Helps us stop resisting and align with reality.",
+        "relatedEmotions": "Resignation, tolerance",
+        "dialUp": "1. Acknowledge 'what is' whether you like it or not, 2. Notice where your expectations are out of alignment with reality.",
+        "dialBack": "1. Notice when you feel acceptance is not acceptable, 2. Consider whether tolerance or dignity would be more helpful."
+      }
+    },
+    {
+      "id": "dignity",
+      "sourceRow": 58,
+      "domain": "Enhancing or enabling my life",
+      "related": [
+        "Arrogance",
+        "honor"
+      ],
+      "original": {
+        "domain": "Tied to enhancing or enabling my life",
+        "emotion": "Dignity",
+        "story": "\"I am worthy; I decide for me; I belong.\"",
+        "impulse": "To act as a legitimate human being deserving of (self)respect.",
+        "purpose": "Allows us to set and protect personal boundaries.",
+        "relatedEmotions": "Arrogance, honor",
+        "dialUp": "1. Begin to take a stand for small things you believe in, 2. Make a habit of repeating to yourself \"I am enough, just as I am\".",
+        "dialBack": "1. Notice when others misinterpret your dignity as arrogance, 2. Choose the course of action that is best for the relationship."
+      },
+      "display": {
+        "domain": "Tied to enhancing or enabling my life",
+        "emotion": "Dignity",
+        "story": "\"I am worthy; I decide for me; I belong.\"",
+        "impulse": "To act as a legitimate human being deserving of (self)respect.",
+        "purpose": "Allows us to set and protect personal boundaries.",
+        "relatedEmotions": "Arrogance, honor",
+        "dialUp": "1. Begin to take a stand for small things you believe in, 2. Make a habit of repeating to yourself \"I am enough, just as I am\".",
+        "dialBack": "1. Notice when others misinterpret your dignity as arrogance, 2. Choose the course of action that is best for the relationship."
+      }
+    },
+    {
+      "id": "gratitude",
+      "sourceRow": 63,
+      "domain": "Enhancing or enabling my life",
+      "related": [
+        "Thankfulness",
+        "naivete"
+      ],
+      "original": {
+        "domain": "Tied to enhancing or enabling my life",
+        "emotion": "Gratitude",
+        "story": "\"Life and everything that is a part of it is a gift.\"",
+        "impulse": "To acknowledge all that we've received in life.",
+        "purpose": "Helps us appreciate all that we've received whether deserved or not.",
+        "relatedEmotions": "Thankfulness, naivete",
+        "dialUp": "1. Make note of all the things you've received that were not earned, 2. Share the gifts you've received.",
+        "dialBack": "1. Consider the appropriateness of speaking about your gratitude, 2. Consider the contributions you've made to your success."
+      },
+      "display": {
+        "domain": "Tied to enhancing or enabling my life",
+        "emotion": "Gratitude",
+        "story": "\"Life and everything that is a part of it is a gift.\"",
+        "impulse": "To acknowledge all that we've received in life.",
+        "purpose": "Helps us appreciate all that we've received whether deserved or not.",
+        "relatedEmotions": "Thankfulness, naivete",
+        "dialUp": "1. Make note of all the things you've received that were not earned, 2. Share the gifts you've received.",
+        "dialBack": "1. Consider the appropriateness of speaking about your gratitude, 2. Consider the contributions you've made to your success."
+      }
+    },
+    {
+      "id": "humility",
+      "sourceRow": 65,
+      "domain": "Enhancing or enabling my life",
+      "related": [
+        "Arrogance",
+        "righteousness"
+      ],
+      "original": {
+        "domain": "Tied to enhancing or enabling my life",
+        "emotion": "Humility",
+        "story": "\"I claim exactly who and what I am; nothing more, nothing less.\"",
+        "impulse": "To live without pretension.",
+        "purpose": "Informs us of our limits.",
+        "relatedEmotions": "Arrogance, righteousness",
+        "dialUp": "1. Admit you don't know, 2. Recognize your blind spots and imperfections.",
+        "dialBack": "1. Learn to claim what is true about yourself, 2. Own your successes. "
+      },
+      "display": {
+        "domain": "Tied to enhancing or enabling my life",
+        "emotion": "Humility",
+        "story": "\"I claim exactly who and what I am; nothing more, nothing less.\"",
+        "impulse": "To live without pretension.",
+        "purpose": "Informs us of our limits.",
+        "relatedEmotions": "Arrogance, righteousness",
+        "dialUp": "1. Admit you don't know, 2. Recognize your blind spots and imperfections.",
+        "dialBack": "1. Learn to claim what is true about yourself, 2. Own your successes."
+      }
+    }
+  ]
+}
